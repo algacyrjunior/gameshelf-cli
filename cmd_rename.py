@@ -4,7 +4,7 @@ from shelf import GameNotFoundError, Shelf
 
 def cmd_rename(shelf: Shelf, *args: str) -> None:
     if len(args) < 2:
-        print("Usage: rename id new_title")
+        print("Usage: rename game_id new_title")
         return
 
     # Convert id from string to int
@@ -18,10 +18,11 @@ def cmd_rename(shelf: Shelf, *args: str) -> None:
     new_title = " ".join(args[1:])
 
     try:
-        old_title = shelf.get_game(game_id).title
+        old_title = shelf._get_game(game_id).title
         updated = shelf.rename_game(game_id, new_title)
         print(f"Game '{old_title}' renamed to '{updated.title}'")
     except GameNotFoundError as e:
         print(f"Error: {e}")
-    finally:
-        save(shelf, DATA_FILE)
+        return
+
+    save(shelf, DATA_FILE)

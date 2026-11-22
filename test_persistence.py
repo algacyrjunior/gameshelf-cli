@@ -11,7 +11,7 @@ class TestPersistence(unittest.TestCase):
         self.games = [
             Game(1, "Celeste", GameStatus.PLAYING),
             Game(3, "A Mortician's Tale", GameStatus.BEATEN),
-            Game(4, "Valorant", GameStatus.ENDLESS),
+            Game(4, "Dark Souls", GameStatus.DROPPED),
         ]
 
     def test_save_and_load_roundtrip(self):

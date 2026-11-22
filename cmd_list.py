@@ -8,4 +8,4 @@ def cmd_list(shelf: Shelf, *args: str) -> None:
         return
 
     for game in games:
-        print(f"[{game.id}] {game.title} ({game.status.value})")
+        print(f"[#{game.id}] {game.title} ({game.status.value})")

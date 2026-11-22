@@ -10,7 +10,6 @@ class GameStatus(Enum):
     BEATEN = "beaten"
     PLATINUMED = "platinumed"
     DROPPED = "dropped"
-    ENDLESS = "endless"
 
 
 @dataclass
@@ -38,11 +37,33 @@ class Shelf:
         return [game for game in self.games]
 
     def rename_game(self, game_id: int, new_title: str) -> Game:
-        game = self.get_game(game_id)
+        game = self._get_game(game_id)
         game.title = new_title
         return game
 
-    def get_game(self, game_id: int) -> Game:
+    def delete_game(self, game_id: int) -> Game:
+        game = self._get_game(game_id)
+        self.games.remove(game)
+        return game
+
+    def beat_game(self, game_id: int) -> Game:
+        return self._set_status(game_id, GameStatus.BEATEN)
+
+    def play_game(self, game_id: int) -> Game:
+        return self._set_status(game_id, GameStatus.PLAYING)
+
+    def plat_game(self, game_id: int) -> Game:
+        return self._set_status(game_id, GameStatus.PLATINUMED)
+
+    def drop_game(self, game_id: int) -> Game:
+        return self._set_status(game_id, GameStatus.DROPPED)
+
+    def _set_status(self, game_id: int, status: GameStatus) -> Game:
+        game = self._get_game(game_id)
+        game.status = status
+        return game
+
+    def _get_game(self, game_id: int) -> Game:
         for game in self.games:
             if game.id == game_id:
                 return game

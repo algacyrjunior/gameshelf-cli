@@ -9,12 +9,12 @@ class TestShelfConversion(unittest.TestCase):
         games = [
             Game(1, "Celeste", GameStatus.PLAYING),
             Game(3, "A Mortician's Tale", GameStatus.BEATEN),
-            Game(4, "Valorant", GameStatus.ENDLESS),
+            Game(4, "Dark Souls", GameStatus.DROPPED),
         ]
         game_dicts: list[GameDict] = [
             {"id": 1, "title": "Celeste", "status": "playing"},
             {"id": 3, "title": "A Mortician's Tale", "status": "beaten"},
-            {"id": 4, "title": "Valorant", "status": "endless"},
+            {"id": 4, "title": "Dark Souls", "status": "dropped"},
         ]
         self.shelf = Shelf(games, next_id=7)
         self.shelf_dict: ShelfDict = {"next_id": 7, "games": game_dicts}

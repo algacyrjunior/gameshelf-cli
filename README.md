@@ -18,7 +18,7 @@ chmod +x ./test.sh
 ## Next implementations
 
 - [x] Implement data persistence.
-- [ ] Create commands that changes the game status easily. For example: `beat game_id`, `plat game_id`, `play game_id`, etc.
+- [x] Create commands that changes the game status easily. For example: `beat game_id`, `plat game_id`, `play game_id`, etc.
 - [ ] Validate JSON data file
 
 ## User Stories
@@ -31,7 +31,7 @@ chmod +x ./test.sh
 ## Technical Requirements
 
 - Unique numeric IDs
-- Validate statuses: `playing`, `beaten`, `platinumed`, `dropped`, `endless`
+- Validate statuses: `playing`, `beaten`, `platinumed`, `dropped`
 - Preserve data between runs
 
 ## Data Model
