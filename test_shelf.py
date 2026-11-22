@@ -49,6 +49,25 @@ class TestGameShelf(unittest.TestCase):
     def test_rename_game_not_found(self):
         self.assertRaises(GameNotFoundError, self.gameshelf.rename_game, 1, "Celeste")
 
+    # Status Changing
+    def test_status_changing(self):
+        game = self.gameshelf.add_game("Celeste")
+
+        game_after = self.gameshelf.beat_game(game.id)
+        self.assertEqual(game_after.status, GameStatus.BEATEN)
+
+        game_after = self.gameshelf.play_game(game.id)
+        self.assertEqual(game_after.status, GameStatus.PLAYING)
+
+        game_after = self.gameshelf.plat_game(game.id)
+        self.assertEqual(game_after.status, GameStatus.PLATINUMED)
+
+        game_after = self.gameshelf.drop_game(game.id)
+        self.assertEqual(game_after.status, GameStatus.DROPPED)
+
+    def test_status_changing_not_found(self):
+        self.assertRaises(GameNotFoundError, self.gameshelf.beat_game, 1)
+
     # Deletion
     def test_delete_game(self):
         new_game = self.gameshelf.add_game("Celeste")

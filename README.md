@@ -19,6 +19,7 @@ chmod +x ./test.sh
 
 - [x] Implement data persistence.
 - [x] Create commands that changes the game status easily. For example: `beat game_id`, `plat game_id`, `play game_id`, etc.
+- [ ] Test status commands
 - [ ] Validate JSON data file
 
 ## User Stories
