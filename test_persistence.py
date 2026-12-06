@@ -17,7 +17,7 @@ class TestPersistence(unittest.TestCase):
     def test_save_and_load_roundtrip(self):
         s = Shelf(self.games, 7)
         with TemporaryDirectory() as tmpdir:
-            fp = Path(tmpdir) / "teste.json"
+            fp = Path(tmpdir) / ".gameshelf-test.json"
 
             save(s, fp)
             result = load(fp)
@@ -27,7 +27,7 @@ class TestPersistence(unittest.TestCase):
 
     def test_load_first_time(self):
         with TemporaryDirectory() as tmpdir:
-            fp = Path(tmpdir) / "teste.json"
+            fp = Path(tmpdir) / ".gameshelf-test.json"
 
             result = load(fp)
 

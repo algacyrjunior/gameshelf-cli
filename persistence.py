@@ -4,7 +4,7 @@ from pathlib import Path
 from shelf import Shelf
 from conversion import shelf_from_dict, shelf_to_dict
 
-DATA_FILE = Path.home() / ".gameshelf" / "shelf.json"
+DATA_FILE = Path.home() / ".gameshelf.json"
 
 
 def load(fp: Path) -> Shelf:
